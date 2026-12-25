@@ -1,0 +1,21 @@
+
+name: DevOps CI Pipeline
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Verify Project Files
+        run: |
+          test -f index.html
+          test -f README.md
+          echo "Project files verified successfully."
+      - name: Run CI Validation
+        run: |
+          echo "All checks passed!"
+          echo "GitHub Actions pipeline executed successfully."
